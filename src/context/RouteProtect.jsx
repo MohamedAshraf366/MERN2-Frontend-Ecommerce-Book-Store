@@ -1,16 +1,15 @@
-import { Navigate } from "react-router-dom";
 import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext"; // عدل المسار لو مختلف
+import { AuthContext } from "./AuthContext";
+import { Navigate } from "react-router-dom";
 
-function AdminRoute({ children }) {
-  const { user } = useContext(AuthContext);
+export function AdminRoute({ children }) {
+  const { user, isAdmin } = useContext(AuthContext);
 
-  if (!user) {
-    // لو مفيش يوزر مسجل دخوله
-    return <Navigate to="/login" />;
-  }
+  // لما يكون user === undefined، معناها البيانات لسه بتتحمل → متعملش redirect
+  if (user === undefined) return null;
 
-  return user?.role === "admin" ? children : <Navigate to="*" />;
+  if (!user) return <Navigate to="/signin" replace />;
+  if (!isAdmin) return <Navigate to="/" replace />;
+
+  return children;
 }
-
-export default AdminRoute;

@@ -1,21 +1,21 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css'
 import 'flowbite';
-import Home from './pages/Home';
-import Header from './components/Header';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import AddCategory from './pages/AddCategory';
-import AddMenu from './pages/AddMenu';
-import AllCategory from './pages/AllCategory';
-import AllMenu from './pages/AllMenu';
-import MenuByCategory from './pages/MenuByCategory';
-import SpecificMenuItem from './pages/SpecificMenuItem';
-import NotFound from './pages/NotFound';
-import AdminRoute from './context/RouteProtect';
-import FoodListCart from './pages/FoodList';
 import { Toaster } from 'react-hot-toast';
 import Swal from 'sweetalert2'
+import Header from './component/Header';
+import Home from './pages/Home'
+import NotFound from './pages/NotFound';
+import CreateBook from './component/Admin/CreateBook';
+import AdminLayout from './component/Admin/AdminLayout';
+import AllBooks from './component/Admin/AllBooks';
+import SignIn from './pages/SignIn';
+import Register from './pages/Register';
+import { AdminRoute } from './context/RouteProtect';
+import CartList from './pages/cartList';
+import Footer from './component/Footer';
+import SpecificBook from './pages/SpecificBook';
+import UpdateBook from './component/Admin/UpdateBook';
 import About from './pages/About';
 
 function App() {
@@ -25,30 +25,28 @@ function App() {
     <div><Toaster/></div>
       <BrowserRouter>
       <Header />
-        <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='/about' element={<About />} />
-          <Route path='/allMenu' element={<AllMenu />} />
-          <Route path='/menu/:id' element={<SpecificMenuItem />} />
-          <Route path='/allCategory' element={<AllCategory />} />
-          <Route path='/menu/menuByCategory/:categoryId' element={<MenuByCategory />} />
-          <Route path='/addMenu' element={
-            <AdminRoute>
-              <AddMenu />
-            </AdminRoute>
-            } /> 
-          <Route path='/addCategory' element={
-            <AdminRoute>
-              <AddCategory />
-            </AdminRoute>
-            } />
-          <Route path='/login' element={<Login />} />
-          <Route path='/register' element={<Register />} />
-          <Route path='/cartList' element={<FoodListCart />} />
-          <Route path='*' element={<NotFound />} />
-           
-        </Routes>
-        
+        <div className='mt-32 mb-20'>
+          <Routes >
+            <Route path='/' element={<Home />} />
+            <Route path='/signin' element={<SignIn />} />
+            <Route path='/register' element={<Register />} />
+            <Route path="/admin" element={<AdminRoute><AdminLayout /> </AdminRoute>}>
+              {/* ده الـ default لما تفتح /admin */}
+                <Route index element={<AllBooks />} />
+                <Route path="createBook" element={<AdminRoute><CreateBook /> </AdminRoute>} />
+                <Route path="allBook" element={<AdminRoute><AllBooks /> </AdminRoute>} />
+                <Route path="updateBook/:id" element={<AdminRoute><UpdateBook /> </AdminRoute>} />
+            </Route>
+            <Route path="allBook" element={<AllBooks />} />
+            <Route path='/cartList' element={<CartList />} />
+            <Route path='/allBook/:id' element={<SpecificBook />} />
+            <Route path='/about' element={<About />} />
+            <Route path='*' element={<NotFound />} />
+
+            
+          </Routes>
+        </div>
+        <Footer />
       </BrowserRouter>
     </>
   )

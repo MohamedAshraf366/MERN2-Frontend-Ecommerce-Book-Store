@@ -1,14 +1,19 @@
 import React from 'react'
-import Carousel from '../components/Carousel'
-import Category from '../components/Category'
-import Menu from '../components/Menu'
+import Carousel from '../component/Carousel'
+import HighLight from '../component/HighLight'
+import FeaturedProducts from '../component/FeaturedProducts'
+import SaleProducts from '../component/SaleProducts'
+
 
 function Home() {
   return (
     <>
-      <Carousel />
-      <Category />
-      <Menu />
+      <section className=''>
+        <Carousel />
+        <HighLight />
+        <FeaturedProducts />
+        <SaleProducts />
+      </section>
     </>
   )
 }
